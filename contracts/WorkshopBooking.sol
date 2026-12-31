@@ -13,6 +13,23 @@ contract WorkshopBooking is Ownable {
     mapping(address => uint256) public credits;
     mapping(address => uint256) public seats;
 
+    event CreditsGranted(
+        address indexed student,
+        uint256 amount
+    );
+
+    event SeatsBooked(
+        address indexed student,
+        uint256 quantity,
+        uint256 cost
+    );
+
+    event SeatsCancelled(
+        address indexed student,
+        uint256 quantity,
+        uint256 refund
+    );
+
     constructor(uint256 C, uint256 P) Ownable(msg.sender) {
         require(C > 0, "Capacity must be positive");
         require(P > 0, "Price must be positive");
@@ -26,23 +43,30 @@ contract WorkshopBooking is Ownable {
         _;
     }
 
+    function availableSeats() public view returns (uint256) {
+        return capacity - totalBooked;
+    }
+
     function grantCredits(
         address student,
         uint256 amount
     ) external onlyOwner {
+
+        require(student != address(0), "Invalid address");
+        require(amount > 0, "Amount must be positive");
+
         credits[student] += amount;
+
+        emit CreditsGranted(student, amount);
     }
 
     function book(
         uint256 quantity
     ) external positiveQuantity(quantity) {
 
-        uint256 cost = BookingMath.cost(quantity, unitPrice);
+        require(quantity <= availableSeats(), "Not enough seats");
 
-        require(
-            totalBooked + quantity <= capacity,
-            "Not enough seats"
-        );
+        uint256 cost = BookingMath.cost(quantity, unitPrice);
 
         require(
             credits[msg.sender] >= cost,
@@ -52,6 +76,8 @@ contract WorkshopBooking is Ownable {
         credits[msg.sender] -= cost;
         seats[msg.sender] += quantity;
         totalBooked += quantity;
+
+        emit SeatsBooked(msg.sender, quantity, cost);
     }
 
     function cancel(
@@ -68,5 +94,7 @@ contract WorkshopBooking is Ownable {
         seats[msg.sender] -= quantity;
         totalBooked -= quantity;
         credits[msg.sender] += refund;
+
+        emit SeatsCancelled(msg.sender, quantity, refund);
     }
 }

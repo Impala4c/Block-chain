@@ -3,7 +3,13 @@ import { configVariable, defineConfig } from "hardhat/config";
 
 export default defineConfig({
   plugins: [hardhatToolboxMochaEthersPlugin],
-  solidity: {
+ coverage: {
+    skipFiles: [
+        "**/@openzeppelin/**",
+        "**/node_modules/**"
+    ]
+}, 
+ solidity: {
     profiles: {
       default: {
         version: "0.8.30",
