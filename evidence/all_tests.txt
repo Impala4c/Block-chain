@@ -1,0 +1,50 @@
+No contracts to compile
+
+Running Solidity tests
+
+
+Running Mocha tests
+
+
+  WorkshopBooking
+    ✔ T1: Constructor initializes correct state
+    ✔ T1: Constructor rejects zero capacity
+    ✔ T1: Constructor rejects zero price
+    ✔ T2: Owner grants credits and emits correct event
+    ✔ T3: Non-owner cannot grant credits
+    ✔ T3: Cannot grant credits to zero address
+    ✔ T3: Cannot grant zero credits
+    ✔ T4: First booking updates state and emits event
+    ✔ T5: Repeat booking accumulates without affecting student B
+    ✔ T6: Zero booking reverts without changing state
+    ✔ T7: Insufficient credits reject booking
+    ✔ T8: Booking above remaining capacity is rejected (41ms)
+    ✔ T9: Partial cancellation refunds credits and emits event
+    ✔ T10: Zero cancellation is rejected
+    ✔ T10: Cancellation above booked quantity is rejected
+    ✔ T10: Student without booking cannot cancel
+
+  WorkshopBookingImmutable
+    ✔ T1: Constructor initializes correct state
+    ✔ T1: Constructor rejects zero capacity
+    ✔ T1: Constructor rejects zero price
+    ✔ T2: Owner grants credits and emits correct event
+    ✔ T3: Non-owner cannot grant credits
+    ✔ T3: Cannot grant credits to zero address
+    ✔ T3: Cannot grant zero credits
+    ✔ T4: First booking updates state and emits event
+    ✔ T5: Repeat booking accumulates without affecting student B
+    ✔ T6: Zero booking reverts without changing state
+    ✔ T7: Insufficient credits reject booking
+    ✔ T8: Booking above remaining capacity is rejected
+    ✔ T9: Partial cancellation refunds credits and emits event
+    ✔ T10: Zero cancellation is rejected
+    ✔ T10: Cancellation above booked quantity is rejected
+    ✔ T10: Student without booking cannot cancel
+
+
+  32 passing (629ms)
+
+
+32 passing (32 mocha)
+

@@ -1,0 +1,13 @@
+
+
+=== GAS COMPARISON ===
+┌─────────┬─────────────┬────────────┬─────────┐
+│ (index) │ Version     │ Deployment │ Book(1) │
+├─────────┼─────────────┼────────────┼─────────┤
+│ 0       │ 'Baseline'  │ '972729'   │ '78634' │
+│ 1       │ 'Immutable' │ '969424'   │ '76534' │
+└─────────┴─────────────┴────────────┴─────────┘
+Signed difference: -2100 gas
+Absolute difference: 2100 gas
+Percentage change: -2.6706 %
+Results saved to evidence/gas_comparison.json

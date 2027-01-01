@@ -1,0 +1,81 @@
+
+
+=== DEPLOYMENT INFORMATION ===
+{
+  chainId: 31337n,
+  contractAddress: '0x5FbDB2315678afecb367f032d93F642f64180aa3',
+  owner: '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266',
+  studentA: '0x70997970C51812dc3A010C7d01b50e0d17dc79C8',
+  studentB: '0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC',
+  constructorArguments: [ 14n, 3n ]
+}
+
+=== Deployment ===
+Transaction hash: 0xc164998849560a28ad3211a102ee5e4f16fcb0b0718c580fd8ae8ad960d71a7e
+Gas used: 972729
+Block number: 1
+Events: [
+  {
+    name: 'OwnershipTransferred',
+    args: [
+      '0x0000000000000000000000000000000000000000',
+      '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266'
+    ]
+  }
+]
+Credits A: 0
+Seats A: 0
+Total booked: 0
+Available seats: 14
+Prediction check: PASS
+
+=== Grant credits ===
+Transaction hash: 0x7abc96cdf4275fd060803749d74e05066ff36f746a15b9ebc828c2e1b4d3f5b4
+Gas used: 48588
+Block number: 2
+Events: [
+  {
+    name: 'CreditsGranted',
+    args: [ '0x70997970C51812dc3A010C7d01b50e0d17dc79C8', 9n ]
+  }
+]
+Credits A: 9
+Seats A: 0
+Total booked: 0
+Available seats: 14
+Prediction check: PASS
+
+=== Book two seats ===
+Transaction hash: 0x831c0fc66bad66da1629730ba9b6773564b7186215eead32b8609b9276adacd2
+Gas used: 78634
+Block number: 3
+Events: [
+  {
+    name: 'SeatsBooked',
+    args: [ '0x70997970C51812dc3A010C7d01b50e0d17dc79C8', 2n, 6n ]
+  }
+]
+Credits A: 3
+Seats A: 2
+Total booked: 2
+Available seats: 12
+Prediction check: PASS
+
+=== Cancel one seat ===
+Transaction hash: 0xc60d0efac1e08907fda7663795bd62dd5b2a1ef3f3f5e7324b46a18f27bc692a
+Gas used: 42011
+Block number: 4
+Events: [
+  {
+    name: 'SeatsCancelled',
+    args: [ '0x70997970C51812dc3A010C7d01b50e0d17dc79C8', 1n, 3n ]
+  }
+]
+Credits A: 6
+Seats A: 1
+Total booked: 1
+Available seats: 13
+Prediction check: PASS
+
+All prediction checks passed.
+Evidence saved to evidence/deployment.json
